@@ -63,3 +63,15 @@ Invariants to keep if you change a number:
 | Energy at the stick filter edge | at least half the song's energy still present |
 | Gate / stutter floor | duty cycle never below 25% |
 | Fader / trim unity | exact unity at the marked position, no hidden make-up |
+
+## Part II — buttons, screens and controllers (HARP TV / HARP//MXR 1.5.9)
+
+| Rule | Value / property | Where |
+|---|---|---|
+| Control meaning (Spotify main) | A, B, X, Y, ↑, ↓, ←, → = hot cues 1..8; no cue = no-op, never Escape/Return | `remote/harp_remote.py` (`SPOTIFY_KEYS`, `Session.pad_spotify`) |
+| Back / Close | View button = Escape (one level); sheets keep arrow/Enter/Escape via `ui=sheet\|sound` | `remote/harp_remote.py`, `tv/HarpConnect.qml` (`reportScreen`) |
+| Overlay dismiss | neutral key `f12` while the visualizer is active; shell guard `host.visShowing` consumes every key | `remote/harp_remote.py` (`DISMISS_KEY`), `tv/HarpConnect.qml`, `tv/HarpTV.qml` |
+| Media buttons (Spotify main) | Menu = play/pause; LB/RB = previous/next track; LT/RT = volume ±10 | `remote/harp_remote.py` (`spotify_cmd`, `spotify_volume`) |
+| Controller roles | 1 pad alone = mixer (any brand); 2 pads = forwarded GameSir = FX pad, other pad = mixer; lone pad left behind = mixer | `windows/src/MixDock/Platform/Gamepad.cs` (`Poll`), 1.5.9 |
+| FxPadSolo | default off; HARP Server off (1 and 2 controllers behave the same) | `config.json`, `AppConfig.cs` |
+| Role stability test | every connect/disconnect sequence: in-use mixer unchanged; remote alone = mixer | `windows/tests/MixDock.GamepadTests/StickFxChecks.cs` (`RemotePadRoles`) |
